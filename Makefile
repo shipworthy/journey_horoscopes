@@ -43,7 +43,7 @@ db-local-psql:
 
 db-local-rebuild:
 	docker rm -fv $(POSTGRES_DB_CONTAINER_NAME)
-	docker run --name $(POSTGRES_DB_CONTAINER_NAME) -p 5432:5432 -e POSTGRES_PASSWORD=postgres -d postgres:16.4
+	docker run --name $(POSTGRES_DB_CONTAINER_NAME) -p 5432:5432 -e POSTGRES_PASSWORD=postgres -d postgres:16.16
 
 
 format:
@@ -56,6 +56,8 @@ format-check:
 
 lint:
 	mix credo --all --strict
+	mix hex.outdated || true
+	mix hex.audit
 
 
 run-dev:
